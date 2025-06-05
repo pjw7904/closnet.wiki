@@ -28,7 +28,7 @@
 | `ConfigParser.py` | Merges CLI flags & JSON, validates parameters |
 | `ClosGenerator.py` | Builds folded-Clos graphs with NetworkX |
 | `NodeConfigGenerator.py` | Renders Mako templates into per-node configs |
-| `TrafficGenerator.py` | Wrapper around `iperf` + `tshark` for synthetic traffic |
+| `TrafficGenerator.py` | Wrapper around `scapy` + `tshark` for synthetic traffic |
 | `Experiment.py` | Injects failures, timestamps events, copies logs |
 | `ExperimentAnalysis.py` | Common analysis helpers |
 
