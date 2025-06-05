@@ -38,3 +38,54 @@
 
 ### 3  `closnet/protocols/` – pluggable control planes
 
+protocols/
+├── bgp/
+│ ├── config/ BGPClosConfig.py
+│ ├── mininet_switch/ BGPSwitch.py
+│ ├── analysis/ BGPAnalysis.py
+│ └── templates/ bgp_conf.mako
+└── mtp/
+├── config/ MTPClosConfig.py
+├── mininet_switch/ MTPSwitch.py
+├── analysis/ MTPAnalysis.py
+└── templates/ mtp_conf.mako
+
+
+* **Extensible design** – add another protocol by duplicating the folder pattern (e.g., `ospf/`) and wiring it into `__main__.py`.
+
+---
+
+### 4  `closnet/templates/`
+
+Protocol-agnostic Mako templates (e.g., a base FRR skeleton) shared across implementations.  
+Protocol-specific templates live alongside their respective protocol.
+
+---
+
+### 5  `docs/` and `test/`
+
+* **`docs/`** – Build with `make html` for browsable API docs and diagrams.  
+* **`test/`** – Fast CI tests that spin up tiny two-tier fabrics.
+
+---
+
+### How it all fits together
+
+1. **Configuration**  
+   CLI flags and/or JSON → `ConfigParser` → argparse namespace.
+
+2. **Topology build**  
+   A `<Protocol>ClosConfig` subclass (`BGPClosConfig`, `MTPClosConfig`, …) calls `ClosGenerator` to lay out the folded-Clos graph and populate node metadata.
+
+3. **Config rendering**  
+   `NodeConfigGenerator` walks the graph and expands per-node templates into `/tmp/*.conf`.
+
+4. **Mininet boot**  
+   Switch subclasses (`BGPSwitch`, `MTPSwitch`, …) start the appropriate daemons (FRRouting, native MTP binary) inside their namespaces and load those configs.
+
+5. **Experiment mode (optional)**  
+   `Experiment.py` disables an interface, waits for reconvergence, gathers logs.  
+   Protocol-specific `*Analysis.py` modules compute convergence time, blast radius, and traffic loss.
+
+6. **Results**  
+   Logs and metrics land in `logs/<protocol>_<topology>_<timestamp>/`—ready for plotting or inclusion in papers.
