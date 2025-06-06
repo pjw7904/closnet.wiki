@@ -2,7 +2,7 @@
 ## Repository tour
 
 > **What to Know Quickly (TL;DR)**  
-> `python -m closnet` → parses CLI + JSON → builds a folded-Clos topology → autogenerates per-node configs → boots Mininet with protocol-specific switch subclasses → *(optional)* runs an experiment harness → produces logs & metrics.
+> `python -m closnet` → parses CLI or JSON depending on the mode run → builds a folded-Clos topology → autogenerates per-node configs → boots Mininet with protocol-specific switch → *(optional)* runs an experiment harness → produces logs & metrics.
 
 ---
 
@@ -10,13 +10,13 @@
 
 | Path | Purpose |
 |------|---------|
-| **`closnet/`** | Importable Python package – all runtime code lives here |
+| **`closnet/`** | Importable Python package – all runtime code lives here. |
 | **`docs/`** | Currently architecture diagrams, any formal code documentation would also go here. |
 | **`test/`** | Basic Mininet tests for custom switches, nothing protocol-related. |
-| `install.sh` / `prep.sh` | Convenience scripts: dependency install & cleanup |
-| `compile_mtp.sh` | Builds the Meshed Tree Protocol (MTP) daemon |
-| `experiment.json` | Minimal example of an experiment spec |
-| `requirements.txt` | Python dependencies |
+| `install.sh` / `prep.sh` | Convenience scripts: dependency install & cleanup. |
+| `compile_mtp.sh` | Another convenience script: builds the Meshed Tree Protocol (MTP) daemon and places it in the correct location. |
+| `experiment.json` | Example of an experiment file. |
+| `requirements.txt` | Python dependencies for Closnet installation. |
 
 ---
 
@@ -24,13 +24,11 @@
 
 | File | Role |
 |------|------|
-| `__main__.py` | Program entry point – choose *interactive* or *experiment* mode and utilizes other files to build the network and the per-node configuration |
+| `__main__.py` | Program entry point – runs in *interactive* or *experiment* mode and utilizes other Closnet code to build the network and the per-node configuration |
 | `ConfigParser.py` | Parses CLI flags for interactive mode & JSON for experiment mode, validates parameters |
-| `ClosGenerator.py` | Builds folded-Clos graphs using the NetworkX package |
-| `NodeConfigGenerator.py` | Renders Mako templates into per-node configs |
-| `TrafficGenerator.py` | Wrapper around `scapy` + `tshark` for synthetic traffic |
-| `Experiment.py` | Manages experiments starting with the interface failure and then log collection & analysis. |
-| `ExperimentAnalysis.py` | Base class for analyzing experiment results. |
+| `ClosGenerator.py` | Builds folded-Clos graphs using the NetworkX package and supplied user input |
+| `NodeConfigGenerator.py` | Renders Mako templates into per-node configuration files that are installed on the Mininet switches. |
+| `TrafficGenerator.py` | Wrapper around `scapy` + `tshark` for testing client traffic |
 
 ---
 
