@@ -32,8 +32,8 @@
 
 ---
 
-### 3  `closnet/protocols/` – pluggable control planes
-
+### 3  `closnet/protocols/` – Pluggable Control Planes
+```
 protocols/
 ├── bgp/
 │ ├── config/ BGPClosConfig.py
@@ -45,7 +45,7 @@ protocols/
 ├── mininet_switch/ MTPSwitch.py
 ├── analysis/ MTPAnalysis.py
 └── templates/ mtp_conf.mako
-
+```
 
 * **Extensible design** – add another protocol by duplicating the folder pattern (e.g., `ospf/`) and wiring it into `__main__.py`.
 
